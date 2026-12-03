@@ -1,0 +1,414 @@
+<style>
+body {
+  background-color: #000000 !important;
+  color: #b7ffca !important;
+  font-family: "Courier New", Courier, monospace !important;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 65, 0.03) 0px,
+    rgba(0, 255, 65, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+main {
+  background-color: rgba(0, 4, 1, 0.68) !important;
+  border: 1px solid #008f11;
+  box-shadow: 0 0 24px rgba(0, 255, 65, 0.2);
+  color: #b7ffca !important;
+}
+
+nav,
+.profile .left,
+.profile .friends,
+.profile .blurbs .heading,
+.profile .blurbs .inner p,
+.neo-terminal,
+.matrix-cuts,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+a {
+  color: #00ff41 !important;
+  text-decoration: none;
+  transition: text-shadow 0.2s ease, color 0.2s ease;
+}
+
+a:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 8px #00ff41, 0 0 14px #00ff41;
+  text-decoration: underline;
+}
+
+nav .top {
+  background: rgba(0, 0, 0, 0.92) !important;
+  border-bottom: 1px solid #008f11;
+}
+
+nav .links {
+  background: rgba(0, 26, 5, 0.92) !important;
+  border-bottom: 1px solid #00ff41;
+}
+
+nav .links a {
+  color: #00ff41 !important;
+  text-shadow: 0 0 4px rgba(0, 255, 65, 0.5);
+}
+
+.profile h1 {
+  color: #00ff41 !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px #00ff41;
+}
+
+.online {
+  color: #00ff41 !important;
+  font-weight: bold;
+  text-shadow: 0 0 6px #00ff41;
+}
+
+.profile-pic img {
+  border: 2px solid #00ff41;
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+}
+
+.profile .blurbs .heading,
+.profile .friends .heading,
+.profile .contact .heading,
+.profile .table-section .heading {
+  background: linear-gradient(90deg, #003b00 0%, #001800 100%) !important;
+  color: #00ff41 !important;
+  border: 1px solid #00ff41 !important;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 5px 10px !important;
+  text-shadow: 0 0 6px rgba(0, 255, 65, 0.75);
+}
+
+.profile .blurbs .heading h4,
+.profile .friends .heading h4,
+.profile .contact .heading h4,
+.profile .table-section .heading h4,
+.profile .blurbs .section h4 {
+  color: #00ff41 !important;
+  margin: 0;
+}
+
+.profile .contact,
+.profile .url-info,
+.profile .table-section,
+.profile .blurbs,
+.profile .friends {
+  background-color: rgba(0, 8, 2, 0.84) !important;
+  border: 1px solid #008f11 !important;
+  margin-bottom: 14px;
+}
+
+.profile .table-section td,
+.profile .comments-table td {
+  background-color: rgba(0, 14, 4, 0.88) !important;
+  border: 1px solid #004d0a !important;
+  color: #b7ffca !important;
+}
+
+.profile .table-section td:first-child {
+  background-color: #002206 !important;
+  color: #00ff41 !important;
+  font-weight: bold;
+}
+
+#comments {
+  max-height: 340px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.count {
+  color: #00ff41 !important;
+}
+
+footer {
+  background: rgba(0, 0, 0, 0.92) !important;
+  border-top: 1px solid #008f11;
+  color: #00cc33 !important;
+}
+
+.matrix-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  background: transparent;
+}
+
+.rain-col {
+  position: absolute;
+  top: 0;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  line-height: 1.1;
+  letter-spacing: 3px;
+  color: #00ff41;
+  opacity: 0.48;
+  white-space: nowrap;
+  user-select: none;
+  text-shadow: 0 0 8px #00ff41, 0 0 16px #008f11;
+  animation: matrix-fall linear infinite;
+  will-change: transform;
+}
+
+.rain-col::after {
+  content: "ｱ";
+  color: #e6ffec;
+  text-shadow: 0 0 10px #ffffff, 0 0 18px #00ff41;
+}
+
+@keyframes matrix-fall {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.rc1  { left: 1%;  animation-duration: 7.5s; animation-delay: -2.0s; font-size: 14px; opacity: 0.34; }
+.rc2  { left: 6%;  animation-duration: 10.5s;animation-delay: -6.0s; font-size: 17px; opacity: 0.50; }
+.rc3  { left: 11%; animation-duration: 6.8s; animation-delay: -3.5s; font-size: 15px; opacity: 0.38; }
+.rc4  { left: 16%; animation-duration: 12.0s;animation-delay: -9.0s; font-size: 18px; opacity: 0.55; }
+.rc5  { left: 21%; animation-duration: 8.5s; animation-delay: -1.0s; font-size: 14px; opacity: 0.32; }
+.rc6  { left: 26%; animation-duration: 9.5s; animation-delay: -5.5s; font-size: 16px; opacity: 0.45; }
+.rc7  { left: 32%; animation-duration: 6.5s; animation-delay: -2.8s; font-size: 15px; opacity: 0.40; }
+.rc8  { left: 38%; animation-duration: 11.2s;animation-delay: -8.0s; font-size: 18px; opacity: 0.52; }
+.rc9  { left: 44%; animation-duration: 8.2s; animation-delay: -4.2s; font-size: 14px; opacity: 0.35; }
+.rc10 { left: 50%; animation-duration: 10.8s;animation-delay: -7.0s; font-size: 16px; opacity: 0.44; }
+.rc11 { left: 56%; animation-duration: 7.2s; animation-delay: -2.2s; font-size: 15px; opacity: 0.38; }
+.rc12 { left: 62%; animation-duration: 12.5s;animation-delay: -10.0s;font-size: 17px; opacity: 0.50; }
+.rc13 { left: 68%; animation-duration: 9.0s; animation-delay: -4.0s; font-size: 14px; opacity: 0.34; }
+.rc14 { left: 74%; animation-duration: 7.0s; animation-delay: -5.2s; font-size: 16px; opacity: 0.46; }
+.rc15 { left: 80%; animation-duration: 10.0s;animation-delay: -3.0s; font-size: 15px; opacity: 0.36; }
+.rc16 { left: 86%; animation-duration: 11.8s;animation-delay: -8.5s; font-size: 18px; opacity: 0.54; }
+.rc17 { left: 91%; animation-duration: 7.8s; animation-delay: -1.5s; font-size: 14px; opacity: 0.32; }
+.rc18 { left: 96%; animation-duration: 9.2s; animation-delay: -6.4s; font-size: 16px; opacity: 0.44; }
+
+.neo-terminal {
+  background: rgba(0, 0, 0, 0.94);
+  border: 1px solid #00ff41;
+  padding: 14px 16px;
+  margin: 10px 0 16px 0;
+  box-shadow: inset 0 0 14px rgba(0, 255, 65, 0.22);
+  min-height: 76px;
+}
+
+.neo-terminal-header {
+  font-size: 11px;
+  color: #00cc33;
+  border-bottom: 1px dashed #004d0a;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.neo-line-wrap {
+  position: relative;
+  height: 24px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #00ff41;
+  text-shadow: 0 0 8px #00ff41;
+}
+
+.neo-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 9px solid #00ff41;
+  animation: neo-cut-cycle 16s steps(28, end) infinite;
+}
+
+.neo-line.l1 { animation-delay: 0s; }
+.neo-line.l2 { animation-delay: 4s; }
+.neo-line.l3 { animation-delay: 8s; }
+.neo-line.l4 { animation-delay: 12s; }
+
+@keyframes neo-cut-cycle {
+  0%   { opacity: 1; max-width: 0; }
+  12%  { opacity: 1; max-width: 100%; }
+  23%  { opacity: 1; max-width: 100%; }
+  25%  { opacity: 0; max-width: 100%; }
+  100% { opacity: 0; max-width: 0; }
+}
+
+.matrix-cuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.cut-card {
+  position: relative;
+  background: #020b03;
+  border: 1px solid #00ff41;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cut-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(0, 255, 65, 0.6);
+}
+
+.cut-card img {
+  display: block;
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  filter: contrast(1.12) brightness(0.88) sepia(0.65) hue-rotate(72deg) saturate(1.8);
+  transition: filter 0.25s ease;
+}
+
+.cut-card:hover img {
+  filter: contrast(1.08) brightness(1) sepia(0) hue-rotate(0deg) saturate(1);
+}
+
+.cut-tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid #00ff41;
+  color: #00ff41;
+  font-size: 10px;
+  padding: 2px 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.cut-caption {
+  padding: 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #b7ffca;
+  border-top: 1px solid #008f11;
+  background: #000a02;
+}
+
+.cut-caption strong {
+  color: #00ff41;
+  display: block;
+  margin-bottom: 2px;
+}
+</style>
+
+<div class="matrix-rain" aria-hidden="true">
+  <div class="rain-col rc1">010110ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿ9482ｱｲｳｴ</div>
+  <div class="rain-col rc2">ﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ101101ﾏﾐﾑﾒﾓ</div>
+  <div class="rain-col rc3">ﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0948271635ﾔﾕﾖﾗ</div>
+  <div class="rain-col rc4">ｱｶｻﾀﾅﾊﾏﾔﾗﾜ01100101ｲｷｼﾁﾆﾋｱｶｻ</div>
+  <div class="rain-col rc5">ｳｸｽﾂﾇﾌﾑﾕﾙ7382910456ｴｹｾﾃｳｸｽ</div>
+  <div class="rain-col rc6">ｵｺｿﾄﾉﾎﾓﾖﾛﾝ0011101011ｱｲｳｵｺｿ</div>
+  <div class="rain-col rc7">ｶｷｸｹｺｻｼｽｾｿ9910283746ﾀﾁﾂｶｷｸ</div>
+  <div class="rain-col rc8">ﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ11010010ﾏﾐﾑﾒﾓﾅﾆﾇ</div>
+  <div class="rain-col rc9">ﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ4829103756ｱｶｻﾔﾕﾖ</div>
+  <div class="rain-col rc10">ﾀﾅﾊﾏﾔﾗﾜ0101110011ｲｷｼﾁﾆﾋﾀﾅﾊ</div>
+  <div class="rain-col rc11">ｳｸｽﾂﾇﾌﾑﾕﾙ8273645190ｴｹｾﾃｳｸｽ</div>
+  <div class="rain-col rc12">ｵｺｿﾄﾉﾎﾓﾖﾛﾝ1010101100ｱｲｳｵｺｿ</div>
+  <div class="rain-col rc13">ｶｷｸｹｺｻｼｽｾｿ3847561920ﾀﾁﾂｶｷｸ</div>
+  <div class="rain-col rc14">ﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ01101101ﾏﾐﾑﾒﾓﾅﾆﾇ</div>
+  <div class="rain-col rc15">ﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ6574839201ｱｶｻﾔﾕﾖ</div>
+  <div class="rain-col rc16">ﾀﾅﾊﾏﾔﾗﾜ1100101011ｲｷｼﾁﾆﾋﾀﾅﾊ</div>
+  <div class="rain-col rc17">ｳｸｽﾂﾇﾌﾑﾕﾙ0192837465ｴｹｾﾃｳｸｽ</div>
+  <div class="rain-col rc18">01101001ｱｲｳｴｵ92837465ﾀﾁﾂﾃﾄ</div>
+</div>
+
+<div class="neo-terminal">
+  <div class="neo-terminal-header">SYSTEM // TRACE_PROGRAM_RUNNING :: PORT 21</div>
+  <div class="neo-line-wrap">
+    <span class="neo-line l1">&gt; Wake up, Neo...</span>
+    <span class="neo-line l2">&gt; The Matrix has you...</span>
+    <span class="neo-line l3">&gt; Follow the white rabbit.</span>
+    <span class="neo-line l4">&gt; Knock, knock, Neo.</span>
+  </div>
+</div>
+
+<div class="matrix-cuts">
+  <div class="cut-card">
+    <span class="cut-tag">CUT_01 // DESK</span>
+    <img src="https://files.catbox.moe/76g8x7.jfif" alt="Matrix Cut 01">
+    <div class="cut-caption">
+      <strong>NODE_01 // TERMINAL</strong>
+      "Ever have that feeling where you're not sure if you're awake or still dreaming?"
+    </div>
+  </div>
+
+  <div class="cut-card">
+    <span class="cut-tag">CUT_02 // TRACE</span>
+    <img src="https://files.catbox.moe/f6ojrz.jfif" alt="Matrix Cut 02">
+    <div class="cut-caption">
+      <strong>NODE_02 // SIGNAL</strong>
+      "Wake up, Neo... The Matrix has you..."
+    </div>
+  </div>
+
+  <div class="cut-card">
+    <span class="cut-tag">CUT_03 // MIRROR</span>
+    <img src="https://files.catbox.moe/vmya7b.jpg" alt="Matrix Cut 03">
+    <div class="cut-caption">
+      <strong>NODE_03 // FRACTURE</strong>
+      "There is no spoon."
+    </div>
+  </div>
+
+  <div class="cut-card">
+    <span class="cut-tag">CUT_04 // MONITOR</span>
+    <img src="https://files.catbox.moe/k121uj.jfif" alt="Matrix Cut 04">
+    <div class="cut-caption">
+      <strong>NODE_04 // WHITE RABBIT</strong>
+      "Follow the white rabbit."
+    </div>
+  </div>
+
+  <div class="cut-card">
+    <span class="cut-tag">CUT_05 // INTERROGATION</span>
+    <img src="https://files.catbox.moe/5owyvf.jfif" alt="Matrix Cut 05">
+    <div class="cut-caption">
+      <strong>NODE_05 // MR. ANDERSON</strong>
+      "How about I give you the finger, and you give me my phone call?"
+    </div>
+  </div>
+
+  <div class="cut-card">
+    <span class="cut-tag">CUT_06 // UNPLUGGED</span>
+    <img src="https://files.catbox.moe/mzehds.jfif" alt="Matrix Cut 06">
+    <div class="cut-caption">
+      <strong>NODE_06 // THE ONE</strong>
+      "I know kung fu."
+    </div>
+  </div>
+</div>
